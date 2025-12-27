@@ -20,11 +20,13 @@ void function Cl_PSG_Detector_Init()
 {
 	RegisterSignal( "LocalPlayerDisconnected" )
 	RegisterSignal( "StopPsgMonitor" )
+	#if MP
 	AddCallback_OnPlayerConnected( PlayerJoinTheGame )
 	AddCallback_GameStateEnter( eGameState.Playing, OnEnterPlaying )
 	AddCallback_GameStateEnter( eGameState.Epilogue, StopPsgMonitor )
 	AddCallback_OnPlayerDisconnected( PlayerDisconnected )
 	file.running = false
+	#endif
 }
 
 void function OnEnterPlaying()
